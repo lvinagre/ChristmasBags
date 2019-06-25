@@ -25,7 +25,7 @@ users
     |__ guardian (guarding bag key)
 ```
 
-There databse also holds config information for the app in the following structure:
+The database also holds config information for the app in the following structure:
 
 ```bash
 config
