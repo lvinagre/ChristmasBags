@@ -1,0 +1,71 @@
+<resources>
+    <!-- APP SETTINGS -->
+    <string name="app_name">Christmas Bags</string>
+    <string name="shared_preferences" translatable="false">SETTINGS</string>
+    <string name="settings_username" translatable="false">USERNAME</string>
+    <string name="settings_userEmail" translatable="false">EMAIL</string>
+
+    <!-- GENERAL -->
+    <string name="giftImgDesc">Christmas bag/gift image</string>
+    <string name="icons8_text">Icons by Icons8</string>
+    <string name="icons8_url" translatable="false">https://icons8.com</string>
+
+    <!-- GENERAL ERRORS -->
+    <string name="generic_error">Error: %1$s</string>
+
+    <!-- LOGIN FRAGMENT -->
+    <string name="login_name">Name</string>
+    <string name="login_contact">Email (contact)</string>
+    <string name="login_save">Save</string>
+    <string name="login_username_invalid">"Please check provided name"</string>
+    <string name="login_userContact_invalid">"Please check provided email"</string>
+    <string name="login_notChristmas">Sorry… It seems that it isn\'t Christmas time yet</string>
+    <string name="login_comeBack">\nPlease, come back and check later!</string>
+
+    <!-- BAG LOTTERY FRAGMENT -->
+    <string name="bag_lottery_hasGuardian">Your bag has a guardian and cannot be abandoned!\nPlease, talk to the guardian first.</string>
+    <string name="bag_lottery_viewGuardingBag">View guarding bag</string>
+    <string name="bag_lottery_abandonGuardingBag">Abandon guarding bag</string>
+    <string name="bag_lottery_guardBag">Guard a bag</string>
+    <string name="bag_lottery_updateBag">Update my bag</string>
+    <string name="bag_lottery_abandonMyBag">Abandon my bag</string>
+    <string name="bag_lottery_ownerBagDelivered">My bag was delivered! 😊</string>
+    <string name="bag_lottery_createBag">Create my bag</string>
+    <string name="bag_lottery_guardianDelivered">Great! You\'ve already delivered the bag you guarded! 👍</string>
+    <string name="bag_lottery_ownerReceived">Lovely! You\'ve already got the bag you wanted! ❤</string>
+    <string name="bag_lottery_ownerNoGuardian">Unhappily it seems that your bag has no guardian yet.</string>
+
+    <!-- BAG FORM CONSTRAINTS -->
+    <integer name="bag_name_max_length">50</integer>
+    <integer name="bag_age_max_length">2</integer>
+    <integer name="bag_gender_max_length">1</integer>
+    <integer name="bag_shoeSize_max_length">4</integer>
+    <integer name="bag_shirtSize_max_length">4</integer>
+    <integer name="bag_pantsSize_max_length">4</integer>
+    <integer name="bag_toy_max_length">150</integer>
+    <integer name="bag_owner_max_length">50</integer>
+
+    <!-- BAG DETAIL FRAGMENT -->
+    <string name="bag_detail_name">Name</string>
+    <string name="bag_detail_age">Age</string>
+    <string name="bag_detail_shoeSize">Shoe size</string>
+    <string name="bag_detail_shirtSize">Shirt size (S, M, L…)</string>
+    <string name="bag_detail_pantsSize">Pants size (S, M, L…)</string>
+    <string name="bag_detail_toy">Toy</string>
+    <string name="bag_detail_gender_male">Male</string>
+    <string name="bag_detail_gender_female">Female</string>
+    <string name="bag_detail_owner">Owner</string>
+    <string name="bag_detail_create">Create my bag</string>
+    <string name="bag_detail_created">Bag successfully created!</string>
+    <string name="bag_detail_update">Update my bag</string>
+    <string name="bag_detail_updated">Bag successfully updated!</string>
+
+    <!-- BAG LIST FRAGMENT -->
+    <string name="bag_list_noBags">Sorry… No bags to be guarded today</string>
+    <string name="bag_list_hasGuardian">It seems someone already took this one.\nWhy don\'t you have a look at the others?</string>
+    <string name="bag_list_bagGuarded">Congrats! You\'ve just guarded the bag of %1$s!</string>
+
+    <!-- BAG CARD LAYOUT -->
+    <string name="bag_card_guardBag">Guard bag</string>
+    <string name="bag_lottery_salutation">It looks like %1$s is up for a gift!</string>
+</resources>

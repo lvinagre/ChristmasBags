@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+        <import type="android.view.View" />
+
+        <variable
+            name="bag"
+            type="com.lvinagre.christmasbags.models.Bag" />
+    </data>
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/default_margin"
+        app:cardCornerRadius="@dimen/default_margin"
+        app:cardElevation="@dimen/bag_card_elevation">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/bag_card_gender"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/default_margin"
+                android:layout_marginStart="@dimen/default_margin"
+                android:layout_marginEnd="@dimen/default_margin"
+                android:src='@{bag.gender.equals("F") ? @drawable/bag_card_female_gender :@drawable/bag_card_male_gender}'
+                app:layout_constraintBottom_toTopOf="@id/bag_card_name"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/bag_card_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/default_margin"
+                android:layout_marginStart="@dimen/default_margin"
+                android:layout_marginEnd="@dimen/default_margin"
+                android:text="@{bag.name}"
+                android:textAlignment="center"
+                android:textSize="@dimen/text_title"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/bag_card_gender" />
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:id="@+id/bag_card_ageHolder"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintBottom_toTopOf="@id/bag_card_toyHolder"
+                app:layout_constraintEnd_toStartOf="@id/bag_card_shirtSizeHolder"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/bag_card_name">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="@dimen/bag_card_icon"
+                    android:layout_height="@dimen/bag_card_icon"
+                    android:src="@drawable/bag_card_age" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="@{String.valueOf(bag.age)}"
+                    android:textSize="@dimen/bag_card_text" />
+
+            </androidx.appcompat.widget.LinearLayoutCompat>
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:id="@+id/bag_card_shirtSizeHolder"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/default_margin"
+                android:layout_marginLeft="@dimen/default_margin"
+                android:orientation="horizontal"
+                app:layout_constraintBottom_toTopOf="@id/bag_card_toyHolder"
+                app:layout_constraintEnd_toStartOf="@id/bag_card_pantsSizeHolder"
+                app:layout_constraintStart_toEndOf="@id/bag_card_ageHolder"
+                app:layout_constraintTop_toBottomOf="@id/bag_card_name">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="@dimen/bag_card_icon"
+                    android:layout_height="@dimen/bag_card_icon"
+                    android:src="@drawable/bag_card_male_shirt" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="@{bag.shirtSize}"
+                    android:textSize="@dimen/bag_card_text" />
+
+            </androidx.appcompat.widget.LinearLayoutCompat>
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:id="@+id/bag_card_pantsSizeHolder"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/default_margin"
+                android:layout_marginLeft="@dimen/default_margin"
+                android:orientation="horizontal"
+                app:layout_constraintBottom_toTopOf="@id/bag_card_toyHolder"
+                app:layout_constraintEnd_toStartOf="@id/bag_card_trainersSizeHolder"
+                app:layout_constraintStart_toEndOf="@id/bag_card_shirtSizeHolder"
+                app:layout_constraintTop_toBottomOf="@id/bag_card_name">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="@dimen/bag_card_icon"
+                    android:layout_height="@dimen/bag_card_icon"
+                    android:src="@drawable/bag_card_male_jeans" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="@{bag.pantsSize}"
+                    android:textSize="@dimen/bag_card_text" />
+
+            </androidx.appcompat.widget.LinearLayoutCompat>
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:id="@+id/bag_card_trainersSizeHolder"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/default_margin"
+                android:layout_marginLeft="@dimen/default_margin"
+                android:orientation="horizontal"
+                app:layout_constraintBottom_toTopOf="@id/bag_card_toyHolder"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/bag_card_pantsSizeHolder"
+                app:layout_constraintTop_toBottomOf="@id/bag_card_name">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="@dimen/bag_card_icon"
+                    android:layout_height="@dimen/bag_card_icon"
+                    android:src="@drawable/bag_card_trainers" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="@{String.valueOf(bag.shoeSize)}"
+                    android:textSize="@dimen/bag_card_text" />
+
+            </androidx.appcompat.widget.LinearLayoutCompat>
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:id="@+id/bag_card_toyHolder"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/default_margin"
+                android:layout_marginStart="@dimen/default_margin"
+                android:layout_marginEnd="@dimen/default_margin"
+                android:orientation="horizontal"
+                app:layout_constraintBottom_toTopOf="@id/bag_card_guardBag"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/bag_card_ageHolder">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="@dimen/bag_card_icon"
+                    android:layout_height="@dimen/bag_card_icon"
+                    android:src="@drawable/bag_card_toy" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="@{bag.toy}"
+                    android:textSize="@dimen/bag_card_text" />
+
+            </androidx.appcompat.widget.LinearLayoutCompat>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/bag_card_guardBag"
+
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/default_margin"
+                android:text="@string/bag_card_guardBag"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/bag_card_toyHolder" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.cardview.widget.CardView>
+
+</layout>

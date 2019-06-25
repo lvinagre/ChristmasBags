@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="lottery"
+            type="com.lvinagre.christmasbags.viewmodels.BagLotteryViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/default_margin"
+            app:layout_constraintBottom_toTopOf="@id/bag_lottery_error"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/lottery_greetText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textSize="@dimen/text_title"
+                    app:layout_constraintBottom_toTopOf="@id/lottery_bagImage"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/lottery_bagImage"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/bag_icon_height"
+                    android:layout_marginTop="@dimen/spacing"
+                    android:layout_marginBottom="@dimen/spacing"
+                    android:contentDescription="@string/giftImgDesc"
+                    android:src="@drawable/is_guardian"
+                    app:layout_constraintBottom_toTopOf="@id/lottery_guardianCheck"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/lottery_greetText" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/lottery_guardianCheck"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:enabled="@{lottery.errorMessage == null}"
+                    android:text="@string/bag_lottery_viewGuardingBag"
+                    android:visibility="@{(lottery.guardingBag != null &amp;&amp; !lottery.guardingBag.delivered) ? View.VISIBLE : View.GONE}"
+                    app:layout_constraintBottom_toTopOf="@id/lottery_guardianAbandon"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/lottery_bagImage" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/lottery_guardianAbandon"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:enabled="@{lottery.errorMessage == null}"
+                    android:text="@string/bag_lottery_abandonGuardingBag"
+                    android:visibility="@{(lottery.guardingBag != null &amp;&amp; !lottery.guardingBag.delivered) ? View.VISIBLE : View.GONE}"
+                    app:layout_constraintBottom_toTopOf="@id/lottery_guardBag"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/lottery_guardianCheck" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/lottery_guardBag"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:enabled="@{lottery.errorMessage == null}"
+                    android:text="@string/bag_lottery_guardBag"
+                    android:visibility="@{(lottery.guardingBag == null) ? View.VISIBLE : View.GONE}"
+                    app:layout_constraintBottom_toTopOf="@id/lottery_guardianDelivered"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/lottery_guardianAbandon" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/lottery_guardianDelivered"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clickable="false"
+                    android:text="@string/bag_lottery_guardianDelivered"
+                    android:visibility="@{(lottery.guardingBag != null &amp;&amp; lottery.guardingBag.delivered) ? View.VISIBLE : View.GONE}"
+                    app:layout_constraintBottom_toTopOf="@id/lottery_ownerUpdate"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/lottery_guardBag" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/lottery_ownerUpdate"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:enabled="@{lottery.errorMessage == null}"
+                    android:text="@string/bag_lottery_updateBag"
+                    android:visibility="@{(lottery.myBag != null &amp;&amp; !lottery.myBag.delivered) ? View.VISIBLE : View.GONE}"
+                    app:layout_constraintBottom_toTopOf="@id/lottery_ownerAbandon"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/lottery_guardianDelivered" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/lottery_ownerAbandon"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:enabled="@{lottery.errorMessage == null}"
+                    android:text="@string/bag_lottery_abandonMyBag"
+                    android:visibility="@{(lottery.myBag != null &amp;&amp; !lottery.myBag.delivered) ? View.VISIBLE : View.GONE}"
+                    app:layout_constraintBottom_toTopOf="@id/lottery_createBag"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/lottery_ownerUpdate" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/lottery_ownerBagDelivered"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:enabled="@{lottery.errorMessage == null}"
+                    android:text="@string/bag_lottery_ownerBagDelivered"
+                    android:visibility="@{(lottery.myBag != null &amp;&amp; !lottery.myBag.delivered) ? View.VISIBLE : View.GONE}"
+                    app:layout_constraintBottom_toTopOf="@id/lottery_createBag"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/lottery_ownerAbandon" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/lottery_createBag"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:enabled="@{lottery.errorMessage == null}"
+                    android:text="@string/bag_lottery_createBag"
+                    android:visibility="@{(lottery.myBag == null) ? View.VISIBLE : View.GONE}"
+                    app:layout_constraintBottom_toTopOf="@id/lottery_ownerReceived"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/lottery_ownerBagDelivered" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/lottery_ownerReceived"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clickable="false"
+                    android:text="@string/bag_lottery_ownerReceived"
+                    android:visibility="@{(lottery.myBag != null &amp;&amp; lottery.myBag.delivered) ? View.VISIBLE : View.GONE}"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/lottery_createBag" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.core.widget.NestedScrollView>
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/bag_lottery_error"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/colorPrimaryLight"
+            android:text="@{String.format(@string/generic_error, lottery.errorMessage)}"
+            android:textAlignment="center"
+            android:visibility="@{(lottery.errorMessage != null ) ? View.VISIBLE : View.GONE}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

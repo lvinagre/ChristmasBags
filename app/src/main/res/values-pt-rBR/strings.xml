@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sacolinhas</string>
+    <string name="bag_card_guardBag">Adotar sacolinha</string>
+    <string name="bag_detail_age">Idade</string>
+    <string name="bag_detail_create">Criar minha sacolinha</string>
+    <string name="bag_detail_created">Sacolinha criada com sucesso!</string>
+    <string name="bag_detail_name">Nome</string>
+    <string name="bag_detail_owner">Dona(o)</string>
+    <string name="bag_detail_pantsSize">Calças (P, M, G…)</string>
+    <string name="bag_detail_shirtSize">Blusa (P, M, G…)</string>
+    <string name="bag_detail_shoeSize">Calçado (número)</string>
+    <string name="bag_detail_toy">Brinquedo</string>
+    <string name="bag_detail_update">Atualizar minha sacolinha</string>
+    <string name="bag_detail_updated">Sacolinha atualizada com sucesso!</string>
+    <string name="bag_list_bagGuarded">Legal! Você adotou a sacolinha da(o) %1$s!</string>
+    <string name="bag_list_hasGuardian">Parece que alguém já adotou essa sacolinha. Por quê você não da uma olhada nas outras?</string>
+    <string name="bag_list_noBags">Que pena… Não tem nenhuma sacolinha para adotar hoje</string>
+    <string name="bag_lottery_abandonGuardingBag">Deixar sacolinha adotada</string>
+    <string name="bag_lottery_abandonMyBag">Deixar minha sacolinha</string>
+    <string name="bag_lottery_createBag">Criar minha sacolinha</string>
+    <string name="bag_lottery_guardBag">Adotar uma sacolinha</string>
+    <string name="bag_lottery_hasGuardian">Parece que alguém ja adotou sua sacolinha! Por favor, fale com a pessoa antes.</string>
+    <string name="bag_lottery_salutation">%1$s, que tal um presente hoje?</string>
+    <string name="bag_lottery_updateBag">Atualizar minha sacolinha</string>
+    <string name="bag_lottery_viewGuardingBag">Ver sacolinha adotada</string>
+    <string name="generic_error">Erro: %1$s</string>
+    <string name="giftImgDesc">Imagem de caixa de presente</string>
+    <string name="icons8_text">Icones de Icons8</string>
+    <string name="login_comeBack">\nPor favor, verifique novamente outra hora!</string>
+    <string name="login_contact">Email (contato)</string>
+    <string name="login_name">Nome</string>
+    <string name="login_notChristmas">Que pena… Parece que ainda não estamos na época do Natal</string>
+    <string name="login_save">Salvar</string>
+    <string name="login_userContact_invalid">Verifique o email digitado</string>
+    <string name="login_username_invalid">Verifique o nome digitado</string>
+    <string name="bag_detail_gender_female">Feminino</string>
+    <string name="bag_detail_gender_male">Masculino</string>
+    <string name="bag_lottery_guardianDelivered">Legal! Você já entregou a sacolinha que adotou! 👍</string>
+    <string name="bag_lottery_ownerBagDelivered">Minha sacolinha foi entregue! 😊</string>
+    <string name="bag_lottery_ownerReceived">Muito bom! Você já recebeu sua sacolinha! ❤</string>
+    <string name="bag_lottery_ownerNoGuardian">Que pena, parece que sua sacolinha ainda não foi adotada.</string>
+</resources>

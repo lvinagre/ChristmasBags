@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="bagDetail"
+            type="com.lvinagre.christmasbags.viewmodels.BagDetailViewModel" />
+
+        <variable
+            name="isEditable"
+            type="boolean" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/default_margin"
+            app:layout_constraintBottom_toTopOf="@id/bag_detail_error"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/bag_detail_gender"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/default_margin"
+                    android:layout_marginTop="@dimen/default_margin"
+                    android:layout_marginEnd="@dimen/default_margin"
+                    android:src='@{bagDetail.bag.gender.equals("F") ? @drawable/bag_card_female_gender :@drawable/bag_card_male_gender}'
+                    android:visibility="@{!isEditable ? View.VISIBLE : View.GONE}"
+                    app:layout_constraintBottom_toTopOf="@id/detail_bagNameTextView"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/detail_bagNameTextView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/bag_detail_name"
+                    app:layout_constraintBottom_toTopOf="@id/detail_bagAgeTextView"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/bag_detail_gender">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:enabled="@{isEditable}"
+                        android:inputType="textPersonName"
+                        android:maxLength="@integer/bag_name_max_length"
+                        android:text="@{bagDetail.bag.name}" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/detail_bagAgeTextView"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/bag_detail_age"
+                    app:layout_constraintBottom_toTopOf="@id/detail_bagShirtSizeTextView"
+                    app:layout_constraintEnd_toStartOf="@id/detail_bagShoeSizeTextView"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/detail_bagNameTextView"
+                    app:layout_constraintWidth_default="percent"
+                    app:layout_constraintWidth_percent="0.5">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:enabled="@{isEditable}"
+                        android:inputType="number"
+                        android:maxLength="@integer/bag_age_max_length"
+                        android:text="@{(bagDetail.bag.age > 0) ? String.valueOf(bagDetail.bag.age) : ``}" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/detail_bagShoeSizeTextView"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/bag_detail_shoeSize"
+                    app:layout_constraintBottom_toTopOf="@id/detail_bagShirtSizeTextView"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/detail_bagAgeTextView"
+                    app:layout_constraintTop_toBottomOf="@id/detail_bagNameTextView"
+                    app:layout_constraintWidth_default="percent"
+                    app:layout_constraintWidth_percent="0.5">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:enabled="@{isEditable}"
+                        android:inputType="numberDecimal"
+                        android:maxLength="@integer/bag_shoeSize_max_length"
+                        android:text="@{(bagDetail.bag.shoeSize > 0.0) ? String.valueOf(bagDetail.bag.shoeSize) : ``}" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/detail_bagShirtSizeTextView"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/bag_detail_shirtSize"
+                    app:layout_constraintBottom_toTopOf="@id/detail_bagToyTextView"
+                    app:layout_constraintEnd_toStartOf="@id/detail_bagPantsSizeTextView"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/detail_bagAgeTextView"
+                    app:layout_constraintWidth_default="percent"
+                    app:layout_constraintWidth_percent="0.5">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:enabled="@{isEditable}"
+                        android:inputType="textCapCharacters"
+                        android:maxLength="@integer/bag_shirtSize_max_length"
+                        android:text="@{bagDetail.bag.shirtSize}" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/detail_bagPantsSizeTextView"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/bag_detail_pantsSize"
+                    app:layout_constraintBottom_toTopOf="@id/detail_bagToyTextView"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/detail_bagShirtSizeTextView"
+                    app:layout_constraintTop_toBottomOf="@id/detail_bagShoeSizeTextView"
+                    app:layout_constraintWidth_default="percent"
+                    app:layout_constraintWidth_percent="0.5">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:enabled="@{isEditable}"
+                        android:inputType="textCapCharacters"
+                        android:maxLength="@integer/bag_pantsSize_max_length"
+                        android:text="@{bagDetail.bag.pantsSize}" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/detail_bagToyTextView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/bag_detail_toy"
+                    app:layout_constraintBottom_toTopOf="@id/detail_bagOwnerTextView"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/detail_bagPantsSizeTextView">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:enabled="@{isEditable}"
+                        android:inputType="text"
+                        android:maxLength="@integer/bag_toy_max_length"
+                        android:text="@{bagDetail.bag.toy}" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <RadioGroup
+                    android:id="@+id/bag_detail_gender_radio"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/default_margin"
+                    android:orientation="horizontal"
+                    android:scaleX="1.5"
+                    android:scaleY="1.5"
+                    android:visibility="@{isEditable ? View.VISIBLE : View.GONE}"
+                    app:layout_constraintBottom_toTopOf="@id/detail_bagOwnerTextView"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/detail_bagToyTextView">
+
+                    <RadioButton
+                        android:id="@+id/bag_detail_gender_F"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/bag_detail_gender_female" />
+
+                    <RadioButton
+                        android:id="@+id/bag_detail_gender_M"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/bag_detail_gender_male" />
+                </RadioGroup>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/detail_bagOwnerTextView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/bag_detail_owner"
+                    android:visibility="@{!isEditable ? View.VISIBLE : View.GONE}"
+                    app:layout_constraintBottom_toTopOf="@id/detail_bagUpdate"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/detail_bagToyTextView">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:enabled="@{isEditable}"
+                        android:inputType="textEmailAddress"
+                        android:maxLength="@integer/bag_owner_max_length"
+                        android:text="@{bagDetail.bagOwner}" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/detail_bagUpdate"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/bag_detail_update"
+                    android:visibility="@{(isEditable &amp;&amp; bagDetail.bagOwner != null) ? View.VISIBLE : View.GONE}"
+                    app:layout_constraintBottom_toTopOf="@id/detail_bagCreate"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/detail_bagOwnerTextView" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/detail_bagCreate"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/bag_detail_create"
+                    android:visibility="@{(isEditable &amp;&amp; bagDetail.bagOwner == null) ? View.VISIBLE : View.GONE}"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/detail_bagUpdate" />
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.core.widget.NestedScrollView>
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/bag_detail_error"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/colorPrimaryLight"
+            android:text="@{String.format(@string/generic_error, bagDetail.errorMessage)}"
+            android:textAlignment="center"
+            android:visibility="@{(bagDetail.errorMessage != null) ? View.VISIBLE : View.GONE}"
+            app:layout_constraintBottom_toTopOf="@id/bag_detail_icons8"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/bag_detail_icons8"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/colorLightGreen"
+            android:text="@string/icons8_text"
+            android:textAlignment="center"
+            android:textStyle="bold"
+            android:visibility="@{!isEditable ? View.VISIBLE : View.GONE}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
