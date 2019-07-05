@@ -9,6 +9,10 @@
     <string name="giftImgDesc">Christmas bag/gift image</string>
     <string name="icons8_text">Icons by Icons8</string>
     <string name="icons8_url" translatable="false">https://icons8.com</string>
+    <string name="notification_default_topic" translatable="false">ChristmasTimeTopic</string>
+    <string name="notification_default_channel" translatable="false">ChristmasTime</string>
+    <string name="notification_default_channel_name" translatable="false">ChristmasTime Channel</string>
+    <string name="notification_message">Great! It\'s Christmas time! Don\'t forget your bags. 😊</string>
 
     <!-- GENERAL ERRORS -->
     <string name="generic_error">Error: %1$s</string>
@@ -23,6 +27,7 @@
     <string name="login_comeBack">\nPlease, come back and check later!</string>
 
     <!-- BAG LOTTERY FRAGMENT -->
+    <string name="bag_lottery_salutation">Merry Christmas %1$s!</string>
     <string name="bag_lottery_hasGuardian">Your bag has a guardian and cannot be abandoned!\nPlease, talk to the guardian first.</string>
     <string name="bag_lottery_viewGuardingBag">View guarding bag</string>
     <string name="bag_lottery_abandonGuardingBag">Abandon guarding bag</string>
@@ -67,5 +72,4 @@
 
     <!-- BAG CARD LAYOUT -->
     <string name="bag_card_guardBag">Guard bag</string>
-    <string name="bag_lottery_salutation">It looks like %1$s is up for a gift!</string>
 </resources>

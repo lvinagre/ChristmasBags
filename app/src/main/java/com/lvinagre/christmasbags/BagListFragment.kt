@@ -49,8 +49,40 @@ class BagListFragment : Fragment() {
                 bagListViewModel.getBags().observe(this@BagListFragment, Observer {
                     bagListNoBagsHolder.visibility = if (it.size == 0) View.VISIBLE else View.GONE
                     bagListRecyclerView.visibility = if (it.size > 0) View.VISIBLE else View.GONE
+                    if (it.size > 1) bagListRandom.show() else bagListRandom.hide()
                     (bagListRecyclerView.adapter as BagListAdapter).notifyDataSetChanged()
                 })
+                // ================================================================================================================================================
+
+                // Sets button to adopt random bag.
+                // ================================================================================================================================================
+                bagListRandom.setOnClickListener { v ->
+                    val bagIndex = (0 until bagListViewModel.getBags().value!!.size).shuffled().first()
+                    bagListViewModel.findBagGuardian(bagListViewModel.getBags().value!![bagIndex].first)
+                        .addOnSuccessListener { qs ->
+                            if (qs.isEmpty) {
+                                bagListViewModel.guardBag(
+                                    bagListViewModel.email,
+                                    bagListViewModel.getBags().value!![bagIndex].first
+                                )
+                                    .addOnSuccessListener {
+                                        v.findNavController()?.popBackStack()
+                                        Snackbar.make(
+                                            v,
+                                            v.context.getString(
+                                                R.string.bag_list_bagGuarded,
+                                                bagListViewModel.getBags().value!![bagIndex].second.name
+                                            ),
+                                            Snackbar.LENGTH_LONG
+                                        )
+                                            .show()
+                                    }
+                            } else {
+                                bagListViewModel.removeBag(bagIndex)
+                                bagListRandom.performClick()
+                            }
+                        }
+                }
                 // ================================================================================================================================================
 
                 // Icons 8 reference for licence purpose (thanks Icons8 for the icons used on the bag card)

@@ -114,6 +114,15 @@
 
             </androidx.recyclerview.widget.RecyclerView>
 
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/bag_list_random"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/default_margin"
+                android:src="@drawable/random"
+                android:backgroundTint="@color/colorLightGreen"
+                app:layout_constraintEnd_toEndOf="@id/bag_list_recyclerView"
+                app:layout_constraintBottom_toBottomOf="@id/bag_list_recyclerView"/>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 

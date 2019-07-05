@@ -21,7 +21,6 @@
     <string name="bag_lottery_createBag">Criar minha sacolinha</string>
     <string name="bag_lottery_guardBag">Adotar uma sacolinha</string>
     <string name="bag_lottery_hasGuardian">Parece que alguém ja adotou sua sacolinha! Por favor, fale com a pessoa antes.</string>
-    <string name="bag_lottery_salutation">%1$s, que tal um presente hoje?</string>
     <string name="bag_lottery_updateBag">Atualizar minha sacolinha</string>
     <string name="bag_lottery_viewGuardingBag">Ver sacolinha adotada</string>
     <string name="generic_error">Erro: %1$s</string>
@@ -40,4 +39,6 @@
     <string name="bag_lottery_ownerBagDelivered">Minha sacolinha foi entregue! 😊</string>
     <string name="bag_lottery_ownerReceived">Muito bom! Você já recebeu sua sacolinha! ❤</string>
     <string name="bag_lottery_ownerNoGuardian">Que pena, parece que sua sacolinha ainda não foi adotada.</string>
+    <string name="notification_message">Ihuu! O natal chegou! Não esqueça suas sacolinhas. 😊</string>
+    <string name="bag_lottery_salutation">Feliz Natal %1$s!</string>
 </resources>
